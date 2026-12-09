@@ -1,3 +1,4 @@
+
 require("dotenv").config();
 const express = require("express");
 const cors = require("cors");
@@ -6,12 +7,14 @@ const connectDB = require("./db");
 const authRoutes = require("./routes/authRoutes");
 const goalRoutes = require("./routes/goalRoutes");
 const transactionRoutes = require("./routes/transactionRoutes");
+const withdrawalRoutes = require("./routes/withdrawalRoutes");
+
 const app = express();
 
 app.use(cors());
 app.use(express.json());
 
-// Health check (used by the course's automatic check)
+// Health check
 app.get("/api/health", (req, res) => {
   res.status(200).json({ status: "ok" });
 });
@@ -19,6 +22,8 @@ app.get("/api/health", (req, res) => {
 app.use("/api/auth", authRoutes);
 app.use("/api/goals", goalRoutes);
 app.use("/api/transactions", transactionRoutes);
+app.use("/api/withdrawals", withdrawalRoutes);
+
 // Any other /api URL
 app.use("/api", (req, res) => {
   res.status(404).json({ message: "Route not found" });

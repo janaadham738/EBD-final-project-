@@ -1,3 +1,4 @@
+
 import { NavLink, Link, useNavigate } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
 
@@ -25,6 +26,10 @@ export default function Navbar() {
         )}
 
         {user && <NavLink to="/dashboard">Home</NavLink>}
+
+        {user?.role === "child" && (
+          <NavLink to="/withdrawals">Withdrawals</NavLink>
+        )}
       </nav>
 
       {user && (
@@ -40,3 +45,4 @@ export default function Navbar() {
     </header>
   );
 }
+
