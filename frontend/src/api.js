@@ -1,4 +1,5 @@
-
+// One helper for every call to the back end.
+// It adds the JWT (if we have one) and turns error responses into exceptions.
 export async function api(path, { method = "GET", body } = {}) {
   const token = localStorage.getItem("token");
 

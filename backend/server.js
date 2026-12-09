@@ -4,7 +4,8 @@ const cors = require("cors");
 const connectDB = require("./db");
 
 const authRoutes = require("./routes/authRoutes");
-
+const goalRoutes = require("./routes/goalRoutes");
+const transactionRoutes = require("./routes/transactionRoutes");
 const app = express();
 
 app.use(cors());
@@ -16,7 +17,8 @@ app.get("/api/health", (req, res) => {
 });
 
 app.use("/api/auth", authRoutes);
-
+app.use("/api/goals", goalRoutes);
+app.use("/api/transactions", transactionRoutes);
 // Any other /api URL
 app.use("/api", (req, res) => {
   res.status(404).json({ message: "Route not found" });
