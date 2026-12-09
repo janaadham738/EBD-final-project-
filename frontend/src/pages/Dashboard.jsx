@@ -1,6 +1,7 @@
 
 import { useAuth } from "../context/AuthContext";
 import SavingsGoals from "./SavingsGoals";
+import ParentWithdrawals from "./ParentWithdrawals";
 
 export default function Dashboard() {
   const { user } = useAuth();
@@ -17,13 +18,19 @@ export default function Dashboard() {
       {user.role === "child" ? (
         <SavingsGoals />
       ) : (
-        <div className="card">
-          <h2>Parent Dashboard</h2>
-          <p className="muted">
-            You can monitor your children's savings goals.
-          </p>
-        </div>
+        <>
+          <div className="card">
+            <h2>Parent Dashboard</h2>
+            <p className="muted">
+              You can monitor your children's savings goals
+              and manage their withdrawal requests.
+            </p>
+          </div>
+
+          <ParentWithdrawals />
+        </>
       )}
     </section>
   );
 }
+
